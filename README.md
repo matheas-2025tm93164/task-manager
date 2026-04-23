@@ -57,27 +57,17 @@ flutter analyze
 
 ## Screenshots
 
-Replace the paths below with files you place in the project (for example under `docs/screenshots/`). The markdown uses placeholder filenames so the links are ready once you add the files.
+| Step                                                                 |
+| -------------------------------------------------------------------- |
+| [Sign in](docs/screenshots/login_screen.png)                         |
+| [Sign in with error](docs/screenshots/login_screen_error_state.png)  |
+| [Create account / Register](docs/screenshots/signup_screen.png)      |
+| [Empty list](docs/screenshots/empty_list_view.png)                   |
+| [My tasks (list)](docs/screenshots/task_list_view.png)               |
+| [Add or edit task (sheet)](docs/screenshots/add_or_edit_task.png)    |
+| [Delete confirmation](docs/screenshots/delete_task_confirmation.png) |
+| [Logout confirmation](docs/screenshots/logout_confirmation.png)      |
 
-
-| Step                      | Placeholder file (you replace or create)        |
-| ------------------------- | ----------------------------------------------- |
-| Sign in                   | `docs/screenshots/login_screen.png`             |
-| Sign in with error        | `docs/screenshots/login_screen_error_state.png` |
-| Create account / Register | `docs/screenshots/signup_screen.png`            |
-| Empty list                | `docs/screenshots/empty_list_view.png`          |
-| My tasks (list)           | `docs/screenshots/task_list_view.png`           |
-| Add or edit task (sheet)  | `docs/screenshots/add_or_edit_task.png`         |
-| Delete confirmation       | `docs/screenshots/delete_task_confirmation.png` |
-| Logout confirmation       | `docs/screenshots/logout_confirmation.png`      |
-
-
-**Inline example (uncomment or duplicate after you add the image file):**
-
-```markdown
-![Sign in screen](docs/screenshots/PLACEHOLDER-sign-in.png)
-![Task list](docs/screenshots/PLACEHOLDER-task-list.png)
-```
 
 **Complexity and design (application layer):** The UI uses repositories (`AuthRepository`, `TaskRepository`) and domain types (for example WILP **StudentEmail**). Parse and LiveQuery live in the infrastructure layer. Routing uses **go_router** and an auth `ChangeNotifier` so unauthenticated users cannot open the task route.
 
