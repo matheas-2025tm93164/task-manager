@@ -14,6 +14,7 @@ class TaskListPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(taskListStreamProvider);
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -22,16 +23,16 @@ class TaskListPage extends ConsumerWidget {
           children: <Widget>[
             Text(
               'Task Manager',
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 2),
             Text(
               'My tasks',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
@@ -98,11 +99,12 @@ class TaskListPage extends ConsumerWidget {
                                 t.description,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: Theme.of(c).textTheme.bodySmall?.copyWith(
-                                      color: Theme.of(c)
-                                          .colorScheme
-                                          .onSurfaceVariant,
-                                    ),
+                                style:
+                                    Theme.of(c).textTheme.bodySmall?.copyWith(
+                                          color: Theme.of(c)
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                        ),
                               ),
                             ),
                       isThreeLine: t.description.isNotEmpty,

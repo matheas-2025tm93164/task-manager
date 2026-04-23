@@ -42,8 +42,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              if (_formError != null) FormErrorBanner(message: _formError!),
-              if (_formError != null) const SizedBox(height: 16),
+              if (_formError != null) ...<Widget>[
+                FormErrorBanner(message: _formError!),
+                const SizedBox(height: 16),
+              ],
               TextFormField(
                 key: const Key('email'),
                 controller: _email,
@@ -163,7 +165,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       setState(() {
         _formError = e.userMessage;
       });
-    } catch (e) {
+    } catch (_) {
       setState(() {
         _formError = 'Something went wrong. Try again.';
       });

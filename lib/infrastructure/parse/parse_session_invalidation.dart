@@ -1,8 +1,5 @@
-import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart'
-    as p;
+import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart' as p;
 
-/// Clears stored Parse user/session when the server returns [Invalid session token].
-/// Wires [onSessionInvalid] from [main] to route the user to sign in again.
 class ParseSessionInvalidation {
   static void Function()? onSessionInvalid;
 
@@ -21,9 +18,6 @@ class ParseSessionInvalidation {
     }
   }
 
-  /// If [r] is a failed response with a 209 invalid session, clears the local
-  /// session. Calls [onSessionInvalid] when [notifyListeners] is true
-  /// (e.g. user was already in the app); avoid notifying during [main] preflight.
   static Future<void> onInvalidIfNeeded(
     p.ParseResponse? r, {
     bool notifyListeners = true,

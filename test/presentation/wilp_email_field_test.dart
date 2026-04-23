@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:task_manager/infrastructure/parse/parse_auth_repository.dart';
 import 'package:task_manager/presentation/app_auth.dart';
 import 'package:task_manager/presentation/auth/login_page.dart';
-import 'package:task_manager/presentation/providers.dart' show appAuthStateProvider;
-import 'package:task_manager/presentation/routing/app_router.dart' show kRouteLogin;
+import 'package:task_manager/presentation/providers.dart'
+    show appAuthStateProvider;
+import 'package:task_manager/presentation/routing/app_router.dart'
+    show kRouteLogin;
 
 void main() {
   testWidgets('Login shows validation error for non WILP email', (

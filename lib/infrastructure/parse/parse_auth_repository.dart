@@ -1,7 +1,8 @@
 import 'package:parse_server_sdk_flutter/parse_server_sdk_flutter.dart'
     as parse_sdk;
 
-import '../../domain/repositories/auth_repository.dart' show AuthException, AuthRepository;
+import '../../domain/repositories/auth_repository.dart'
+    show AuthException, AuthRepository;
 import '../../domain/value_objects/student_email.dart' show StudentEmail;
 import 'parse_session_invalidation.dart';
 
@@ -13,13 +14,11 @@ class ParseAuthRepository implements AuthRepository {
       return false;
     }
     try {
-      // Confirm the revocable session with the server (local cache can be stale or revoked).
       final res = await u.getUpdatedUser();
       if (res.success == true) {
         return true;
       }
       if (ParseSessionInvalidation.isInvalidSessionToken(res)) {
-        // Cold start: do not notify; [AppAuthState.checkSession] will set isLoggedIn false.
         await ParseSessionInvalidation.onInvalidIfNeeded(
           res,
           notifyListeners: false,
@@ -27,10 +26,8 @@ class ParseAuthRepository implements AuthRepository {
         return false;
       }
     } on Exception {
-      // Do not sign out on transport errors during validation.
+      // Keep optimistic session; list load will error if the network is still down.
     }
-    // Transient or non-auth errors: keep the local user so a flaky network
-    // does not sign everyone out. Task fetch will show an error if needed.
     return true;
   }
 
@@ -48,7 +45,8 @@ class ParseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async {
-    final current = await parse_sdk.ParseUser.currentUser() as parse_sdk.ParseUser?;
+    final current =
+        await parse_sdk.ParseUser.currentUser() as parse_sdk.ParseUser?;
     if (current == null) {
       return;
     }

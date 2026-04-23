@@ -5,13 +5,14 @@ abstract class TaskRepository {
 
   Future<void> create({required String title, required String description});
 
-  Future<void> update(
-      {required String id, required String title, required String description,});
+  Future<void> update({
+    required String id,
+    required String title,
+    required String description,
+  });
 
   Future<void> delete(String id);
 
-  /// Pushes a fresh list to [watchTasks] so the UI updates without waiting
-  /// for a LiveQuery round trip (still used after create/update for immediacy).
   Future<void> refreshTaskList();
 
   Future<void> closeWatch();

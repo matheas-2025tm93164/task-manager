@@ -20,7 +20,6 @@ final taskRepositoryProvider = Provider(
   name: 'taskRepository',
 );
 
-/// Live task list: closes LiveQuery when the provider is disposed.
 final taskListStreamProvider = StreamProvider.autoDispose<List<TaskItem>>(
   (ref) {
     final repo = ref.read(taskRepositoryProvider);

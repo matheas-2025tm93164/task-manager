@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../domain/repositories/auth_repository.dart';
 
-/// Drives [GoRouter] `refreshListenable` from auth lifecycle (session + sign in/out).
 class AppAuthState extends ChangeNotifier {
   AppAuthState(this._repository);
 

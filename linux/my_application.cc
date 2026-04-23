@@ -40,14 +40,39 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "task_manager");
+    gtk_header_bar_set_title(header_bar, "Task Manager");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "task_manager");
+    gtk_window_set_title(window, "Task Manager");
   }
 
   gtk_window_set_default_size(window, 1280, 720);
+
+  {
+    GError* icon_err = nullptr;
+    gchar* exe = g_file_read_link("/proc/self/exe", &icon_err);
+    if (icon_err) {
+      g_error_free(icon_err);
+      icon_err = nullptr;
+    }
+    if (exe != nullptr) {
+      gchar* const dir = g_path_get_dirname(exe);
+      gchar* const iconpath = g_build_filename(dir, "data", "icon_128.png", nullptr);
+      GdkPixbuf* const icon = gdk_pixbuf_new_from_file(iconpath, &icon_err);
+      if (icon != nullptr) {
+        gtk_window_set_default_icon(icon);
+        g_object_unref(icon);
+      }
+      if (icon_err) {
+        g_error_free(icon_err);
+      }
+      g_free(iconpath);
+      g_free(dir);
+      g_free(exe);
+    }
+  }
+
   gtk_widget_show(GTK_WIDGET(window));
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();

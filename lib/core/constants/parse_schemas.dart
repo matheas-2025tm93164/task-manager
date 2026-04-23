@@ -1,4 +1,3 @@
-/// Back4App class and column names (must match dashboard schema).
 class Back4appClassNames {
   Back4appClassNames._();
 
@@ -11,4 +10,5 @@ class Back4appTaskField {
   static const String title = 'title';
   static const String description = 'description';
   static const String user = 'user';
+  static const String acl = 'ACL';
 }

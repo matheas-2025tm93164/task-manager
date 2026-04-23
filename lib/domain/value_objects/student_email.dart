@@ -1,16 +1,14 @@
-/// BITS WILP student sign-in: local-part @ wilp.bits-pilani.ac.in
 final class StudentEmail {
   const StudentEmail._(this.value);
 
   final String value;
-  String get localPart {
-    return value.split('@').first;
-  }
+
+  String get localPart => value.split('@').first;
 
   static const String domain = 'wilp.bits-pilani.ac.in';
-  static final RegExp _validLocal = RegExp(r'^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$');
+  static final RegExp _validLocal =
+      RegExp(r'^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$');
 
-  /// [raw] trimmed, domain lowercased; null if format or domain is invalid.
   static StudentEmail? tryParse(String raw) {
     final t = raw.trim();
     if (t.isEmpty) {

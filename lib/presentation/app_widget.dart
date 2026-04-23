@@ -12,7 +12,6 @@ class TaskManagerApp extends StatelessWidget {
       title: 'Task Manager',
       theme: _buildLightTheme(),
       routerConfig: router,
-      onGenerateTitle: (BuildContext c) => 'Task Manager',
     );
   }
 }

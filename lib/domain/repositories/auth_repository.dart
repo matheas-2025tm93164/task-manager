@@ -7,7 +7,6 @@ abstract class AuthRepository {
 
   Future<void> signOut();
 
-  /// Whether a local session (token) is present; does not call the network.
   Future<bool> hasSession();
 }
 
