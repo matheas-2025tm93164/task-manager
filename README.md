@@ -55,7 +55,7 @@ flutter analyze
 
 ---
 
-## Screenshots (add your own images)
+## Screenshots
 
 Replace the paths below with files you place in the project (for example under `docs/screenshots/`). The markdown uses placeholder filenames so the links are ready once you add the files.
 
